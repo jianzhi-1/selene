@@ -36,7 +36,7 @@ class PrimType(Enum):
 
 @dataclass(frozen=True)
 class MeshData:
-    points: list[tuple[float, float, float]]
+    points: list[Vec3]
     face_vertex_counts: list[int]
     face_vertex_indices: list[int]
 
