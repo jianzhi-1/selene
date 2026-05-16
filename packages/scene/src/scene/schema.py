@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 
-from pxr import Usd, UsdGeom, UsdLux
+from pxr import Gf, Usd, UsdGeom, UsdLux
 
 
 @dataclass(frozen=True)
@@ -69,7 +69,9 @@ class SceneNode:
             case PrimType.MESH:
                 prim = UsdGeom.Mesh.Define(stage, path)
                 if self.mesh_data:
-                    prim.GetPointsAttr().Set(self.mesh_data.points)
+                    prim.GetPointsAttr().Set(
+                        [Gf.Vec3f(*point.as_tuple()) for point in self.mesh_data.points]
+                    )
                     prim.GetFaceVertexCountsAttr().Set(
                         self.mesh_data.face_vertex_counts
                     )

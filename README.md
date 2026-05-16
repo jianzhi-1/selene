@@ -1,6 +1,10 @@
 # Selene
 
 ```
+make setup
+```
+
+```
 uv sync --all-packages
 ```
 

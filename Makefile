@@ -11,3 +11,7 @@ typecheck:
 	uv run pyright packages/
 
 check: lint typecheck
+
+setup:
+	uv sync
+	chmod +x tools/*.py
